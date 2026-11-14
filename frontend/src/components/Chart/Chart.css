@@ -171,6 +171,11 @@ padding: 23px;
   font-size: 30px;
 }
 
+.Chart-loading-img {
+  width: 100px;
+  height: 100px;
+  filter: var(--svgFilter4);
+}
 
 @media (max-width: 1300px){
   

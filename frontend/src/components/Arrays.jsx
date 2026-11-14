@@ -12,6 +12,26 @@ import kz from "../assets/Converter/kz.png"
 
 
 
+import ada from "../assets/Crypto/ada.svg"
+import bch from "../assets/Crypto/bch.svg"
+import bnb from "../assets/Crypto/bnb.svg"
+import btc from "../assets/Crypto/btc.svg"
+import dai from "../assets/Crypto/dai.svg"
+import doge from "../assets/Crypto/doge.svg"
+import eth from "../assets/Crypto/eth.svg"
+import leo from "../assets/Crypto/leo.svg"
+import link from "../assets/Crypto/link.svg"
+import sol from "../assets/Crypto/sol.svg"
+import trx from "../assets/Crypto/trx.svg"
+import uni from "../assets/Crypto/uni.svg"
+import usdc from "../assets/Crypto/usdc.svg"
+import usdt from "../assets/Crypto/usdt.svg"
+import xml from "../assets/Crypto/xml.svg"
+import xmr from "../assets/Crypto/xmr.svg"
+import xrp from "../assets/Crypto/xrp.svg"
+import zec from "../assets/Crypto/zec.svg"
+
+
 
 export const currencies = [
 { code: 'USD', img: usa, symbol: '$' },
@@ -24,8 +44,31 @@ export const currencies = [
   { code: 'NZD', img: nz, symbol: 'N$' },
   { code: 'CHF', img: ch, symbol: 'Fr' },
   { code: 'JPY', img: jp, symbol: '¥' },
-  { code: 'KZT', img: kz, symbol: '₸' }
+  { code: 'KZT', img: kz, symbol: '₸' },
+ ] ;
+
+export const cryptoCurrencies = [
+  { code: 'BTC',  apiName: 'bitcoin',        img: btc,  symbol: '₿' },
+  { code: 'ETH',  apiName: 'ethereum',       img: eth,  symbol: 'Ξ' },
+  { code: 'BNB',  apiName: 'binancecoin',    img: bnb,  symbol: 'BNB' },
+  { code: 'ADA',  apiName: 'cardano',        img: ada,  symbol: 'ADA' },
+  { code: 'DOGE', apiName: 'dogecoin',       img: doge, symbol: 'Ð' },
+  { code: 'XRP',  apiName: 'ripple',         img: xrp,  symbol: 'XRP' },
+  { code: 'XML',  apiName: 'stellar',       img: xml,  symbol: 'Ł' },
+  { code: 'BCH',  apiName: 'bitcoin-cash',   img: bch,  symbol: 'BCH' },
+  { code: 'LINK', apiName: 'chainlink',      img: link, symbol: 'LINK' },
+  { code: 'SOL',  apiName: 'solana',         img: sol,  symbol: 'SOL' },
+  { code: 'TRX',  apiName: 'tron',           img: trx,  symbol: 'TRX' },
+  { code: 'UNI',  apiName: 'uniswap',        img: uni,  symbol: 'UNI' },
+  { code: 'USDT', apiName: 'tether',         img: usdt, symbol: 'USDT' },
+  { code: 'USDC', apiName: 'usd-coin',       img: usdc, symbol: 'USDC' },
+  { code: 'XMR',  apiName: 'monero',         img: xmr,  symbol: 'XMR' },
+  { code: 'ZEC',  apiName: 'zcash',          img: zec,  symbol: 'ZEC' },
+  { code: 'DAI',  apiName: 'dai',            img: dai,  symbol: 'DAI' },
+  { code: 'LEO',  apiName: 'leo-token',      img: leo,  symbol: 'LEO' },
 ];
+
+
 
 
 export const notifications = [

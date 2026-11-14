@@ -1,14 +1,41 @@
 import './Converter.css'
 import CurrencySelect from './CurrencySelect.jsx'
-import {currencies} from '../Arrays.jsx'
+import {currencies , cryptoCurrencies} from '../Arrays.jsx'
 import { useState, useEffect } from 'react';
 import Sparkline from './Sparkline.jsx'
 import { allData } from '../Chart/data.js';
+const allCurrencies = [...currencies, ...cryptoCurrencies];
+
+
+const isCrypto = (curr) => cryptoCurrencies.some(c => c.code === curr.code);
+
+
+const getConvertUrl = (from, to, amount) => {
+  const fromIsCrypto = isCrypto(from);
+  const toIsCrypto = isCrypto(to);
+
+
+  if (fromIsCrypto || toIsCrypto) {
+    const fromParam = fromIsCrypto ? from.apiName : from.code.toLowerCase();
+    const toParam = toIsCrypto ? to.apiName : to.code.toLowerCase();
+    return `http://localhost:5139/api/crypto/convert?from=${fromParam}&to=${toParam}&amount=${amount}`;
+  }
+
+  return `http://localhost:5139/api/currency/convert?from=${from.code}&to=${to.code}&amount=${amount}`;
+};
+
+
+
+
+
+
+
 
 const Converter = () => {
   
   const [from, setFrom] = useState(currencies[0]);
   const [to, setTo] = useState(currencies[1]);
+  
   const [amount, setAmount] = useState('');
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -17,19 +44,24 @@ const Converter = () => {
   const sparklineData = (allData[from.code] ?? allData[to.code])?.['1W']?.map(({ value }) => value) ?? [];
   const sparklineUp = sparklineData.length > 1 && sparklineData[sparklineData.length - 1] >= sparklineData[0];
 
-useEffect(() => {
+
+  useEffect(() => {
   const loadRate = async () => {
-  try {
-const res = await fetch(`http://localhost:5139/api/currency/convert?from=${from.code}&to=${to.code}&amount=1`)
-    if (!res.ok) throw new Error('Error');
+    try {
+
+      const url = getConvertUrl(from, to, 1);
+      const res = await fetch(url);
+      
+      if (!res.ok) throw new Error('Error');
       const data = await res.json();
+      
       setRate(data.result);
-  }
-  catch (err) {
-    setRate(null);
-  }}
+    } catch (err) {
+      setRate(null);
+    }
+  };
   loadRate();
-},[from, to])
+}, [from, to]);
 
 
 
@@ -62,10 +94,10 @@ const convert = async () => {
   setLoading(true)
   setError(null)
 
-  try {
-    const res = await fetch(
-      `http://localhost:5139/api/currency/convert?from=${from.code}&to=${to.code}&amount=${trimmed}`
-    );
+   try {
+    // Используем нашу умную функцию
+    const url = getConvertUrl(from, to, trimmed);
+    const res = await fetch(url);
     if (!res.ok) throw new Error('Server error');
     const data = await res.json();
     setResult(data.result);
@@ -74,7 +106,6 @@ const convert = async () => {
   } finally {
     setLoading(false);
   }
-
 };
    useEffect(() => {
   if (amount && from.code && to.code) {
@@ -90,7 +121,7 @@ const convert = async () => {
                 <h1 className='Inputs_h1'>QUANTITY</h1>
                
               <CurrencySelect
-                currencies={currencies}
+                currencies={allCurrencies}
                 value={from}
                 onChange={setFrom}
                 amount={amount}
@@ -108,7 +139,7 @@ const convert = async () => {
                 <h1 className='Inputs_h1' >RESULT</h1>
                 <span></span>
                 <CurrencySelect
-                currencies={currencies}
+                currencies={allCurrencies}
                 value={to}
                 onChange={setTo}
                 amount={result != null ? Number(result).toLocaleString('ru-RU') : ''}

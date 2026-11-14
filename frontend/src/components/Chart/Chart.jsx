@@ -3,11 +3,13 @@ import { useState, useEffect, useRef } from 'react';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import { allData } from './data.js';
 import {currencies} from '../Arrays.jsx'
+import loadingSvg from '../../assets/Crypto/loading.svg';
 
 const Chart = ({ defaultCurrency = 'RUB'}) => {
     const [currency, setCurrency] = useState(allData[defaultCurrency] ? defaultCurrency : 'RUB');
     const [period, setPeriod] = useState('1W');
 
+  const [chartData, setChartData] = useState([]);
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -20,21 +22,44 @@ const Chart = ({ defaultCurrency = 'RUB'}) => {
 
    
 
-   useEffect(() => {
-    if (!isVisible) return; 
+    useEffect(() => {
+    if (!isVisible) return;
 
-    setLoading(true);
-    setError(null);
+    const loadHistory = async () => {
+      setLoading(true);
+      setError(null); // если у тебя есть error
 
-    clearTimeout(timerRef.current);
-    const delay = 1;
-    timerRef.current = setTimeout(() => {
+      try {
+        // Стучимся на эндпоинт истории
+
+        const res = await fetch(
+          `http://localhost:5139/api/currency/history?from=${currency}&to=USD&period=${period.toLowerCase()}`
+        );
+        if (!res.ok) throw new Error('Ошибка загрузки');
+
+        const data = await res.json();
+
+        // ⚠️ ВАЖНО: Проверь названия полей в JSON!
+        // Скорее всего, бэк отдает "date" и "rate". 
+        // Если у тебя ошибка, поменяй item.rate на item.value
+        const formatted = data.map(item => ({
+          date: item.date, 
+          value: item.rate 
+        }));
+
+        setChartData(formatted); // Теперь это сработает!
+      } catch (err) {
+        console.error(err);
+      } finally {
         setLoading(false);
-        setLoaded(true);
-    }, delay);
+      }
+    };
 
-    return () => clearTimeout(timerRef.current);
-}, [isVisible, currency, period]);
+    loadHistory();
+  }, [isVisible, currency, period]);
+
+  // 3. В JSX передаем chartData в график
+
 
     useEffect(() => {
     const el = containerRef.current;
@@ -67,7 +92,7 @@ const Chart = ({ defaultCurrency = 'RUB'}) => {
         <div className="Chart-container" ref={containerRef}>
             <div className="Chart-toolbar">
                 <h2 className="Chart-title"><img src={currencies.find((c) => c.code === currency)?.img} alt={currency}></img>{currency} / USD</h2>
-                <h1>199$</h1>
+            
                 <div className="Chart-controls">
                     <div className="Chart-currencies">
                 <button
@@ -136,13 +161,13 @@ const Chart = ({ defaultCurrency = 'RUB'}) => {
             </div>
             {placeholder ? (
     <div style={{ height: 300 }} />        
-) : loading ? (<div className="Chart-loading">Loading...</div>
+) : loading ? (<div className="Chart-loading"><img src={loadingSvg} alt="loading..." className="Chart-loading-img" /></div>
             ) : error ? (<div className="Chart-error" style={{ height: 300 }}>
         <p>{error}</p>
     </div>
             ) : (
                 <ResponsiveContainer width="100%" height={280}>
-    <AreaChart data={allData[currency]?.[period] ?? []} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+    <AreaChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
     <defs>
       <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%"   stopColor="var(--chartLineEffect)" stopOpacity={0.22} />
@@ -172,7 +197,7 @@ const Chart = ({ defaultCurrency = 'RUB'}) => {
 
     <Tooltip
       cursor={{ stroke: '#555', strokeDasharray: '3 5' }}
-      formatter={(value) => [value.toFixed(currency === 'JPY' ? 4 : 2) + ' ₽', 'Rate']}
+      formatter={(value) => [value.toFixed(currency === 'JPY' ? 4 : 2) + ' $', 'Rate']}
       labelFormatter={(label) => `Date: ${label}`}
       contentStyle={{
         background: 'var(--chartInfoBg)',
@@ -186,6 +211,7 @@ const Chart = ({ defaultCurrency = 'RUB'}) => {
     <Area
       type="linear"
       dataKey="value"
+    
       stroke="var(--chartLine)"
       strokeWidth={2.5}
       fill="url(#colorValue)"

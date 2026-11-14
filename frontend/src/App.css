@@ -46,42 +46,42 @@
     #1f1f1f 100%
   ); */
 :root.light {
-  --btn: black;
-  --setBtn: rgb(179, 179, 179);
-  --avatar: rgb(184, 184, 184);
-  --inputFontColor: rgb(70, 70, 70);
-  --input-color: rgb(218, 218, 218);
-  --notifiBody: #fcfcfc;
-  --btndiv: rgb(155, 155, 155);
-  --set-body: rgb(224, 224, 224);
-  --slider: rgb(226, 226, 226);
-  --setHeader: rgb(216, 216, 216);
+  --btn: #2f2f2f;
+  --setBtn: rgb(170, 170, 170);
+  --avatar: rgb(210, 210, 210);
+  --inputFontColor: rgb(72, 72, 72);
+  --input-color: rgb(230, 230, 230);
+  --notifiBody: #f9f7f3;
+  --btndiv: rgb(177, 177, 177);
+  --set-body: rgb(244, 240, 236);
+  --slider: rgb(226, 224, 219);
+  --setHeader: rgb(236, 232, 226);
   --authBg: rgb(255, 255, 255);
-  --bgch: rgb(218, 218, 218);
+  --bgch: rgb(235, 233, 228);
   --bg: linear-gradient(
     180deg,
-    #fcfcfc 0%,
-    #dadada 35%,
-    #d4d4d4 65%,
-    #bebebe 100%
+    #f7f4ee 0%,
+    #f0ece6 30%,
+    #e6e2dc 62%,
+    #ddd7d0 100%
   );
-  --bgBody: rgb(228, 228, 228);
-  --bgBody2: rgb(192, 192, 192);
-  --chartBody: rgb(212, 211, 211);
-  --chartLine: #444444;
-  --chartLineEffect: #484848;
-  --chartInfoBg: #cecdcd;
-  --chartbtn: rgb(86, 86, 86);
-  --chartbtnBorder: rgb(99, 99, 99);
-  --chartbtnBorderHover: rgb(69, 68, 68);
-  --chartbtnBgHover: #c1c1c1;
-  --fontColor: rgb(54, 54, 54);
-  --fontColor2: rgb(170, 170, 170);  
-  --svgFilter: invert(0.2); 
-  --svgFilter2: invert(1); 
-  --svgFilter3: invert(0);
-   --svgFilter4: invert(0.8); 
-   --emailBg: #ececec;
+  --bgBody: rgb(244, 241, 236);
+  --bgBody2: rgb(208, 203, 196);
+  --chartBody: rgb(244, 241, 236);
+  --chartLine: #76736d;
+  --chartLineEffect: #5e5b56;
+  --chartInfoBg: #efeae2;
+  --chartbtn: rgb(104, 101, 96);
+  --chartbtnBorder: rgb(126, 122, 117);
+  --chartbtnBorderHover: rgb(62, 60, 57);
+  --chartbtnBgHover: #e3ddd3;
+  --fontColor: rgb(56, 52, 48);
+  --fontColor2: rgb(132, 127, 120);
+  --svgFilter: invert(0.22);
+  --svgFilter2: invert(0.95);
+  --svgFilter3: invert(0.08);
+  --svgFilter4: invert(0.7);
+  --emailBg: #f0eee9;
 }
 
 /*   
