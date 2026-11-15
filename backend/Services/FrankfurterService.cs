@@ -101,11 +101,11 @@ public class FrankfurterService
         {
             case "10y":
                 startDate = endDate.AddYears(-10);
-                group = "year"; // 1 точка в год
+                group = "year"; 
                 break;
             case "1y":
                 startDate = endDate.AddYears(-1);
-                group = "month"; // 1 точка в месяц
+                group = "month"; 
                 break;
             case "1m":
                 startDate = endDate.AddMonths(-1);

@@ -9,16 +9,17 @@ namespace CurrencyConverter.Controllers;
 public class CryptoController : ControllerBase
 {
     private readonly CryptoService _cryptoService;
+    private readonly FrankfurterService _frankfurterService;
 
-    public CryptoController(CryptoService cryptoService)
+    public CryptoController(CryptoService cryptoService, FrankfurterService frankfurterService)
     {
         _cryptoService = cryptoService;
+        _frankfurterService = frankfurterService;
     }
 
     [HttpGet("list")]
     public IActionResult GetAllCoins() => Ok(_cryptoService.GetAllCoins());
 
-    
     [HttpGet("convert")]
     public async Task<IActionResult> Convert([FromQuery] string from, [FromQuery] string to, [FromQuery] decimal amount)
     {
@@ -26,10 +27,17 @@ public class CryptoController : ControllerBase
 
         try
         {
-            decimal rate = await _cryptoService.GetCryptoPriceAsync(from, to);
-            decimal finalResult = Math.Round(amount * rate, 4);
+          
+            decimal priceInUsdt = await _cryptoService.GetCryptoPriceInUsdtAsync(from);
+            decimal totalInUsdt = amount * priceInUsdt;
 
-            return Ok(new { from = from.ToLower(), to = to.ToLower(), amount, result = finalResult });
+            if (to.ToUpper() != "USD" && to.ToUpper() != "USDT")
+            {
+                decimal finalRate = await _frankfurterService.ConvertAsync("USD", to, totalInUsdt);
+                return Ok(new { from = from.ToLower(), to = to.ToLower(), amount, result = Math.Round(finalRate, 4) });
+            }
+
+            return Ok(new { from = from.ToLower(), to = to.ToLower(), amount, result = Math.Round(totalInUsdt, 4) });
         }
         catch (ArgumentException ex) { return BadRequest(new { error = ex.Message }); }
     }
