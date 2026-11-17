@@ -13,7 +13,7 @@ public class CryptoService
         { "BNB", "BNB (BNB)" }, { "XRP", "XRP (XRP)" }, { "USDC", "USD Coin (USDC)" },
         { "SOL", "Solana (SOL)" }, { "TRX", "TRON (TRX)" }, { "HYPE", "Hyperliquid (HYPE)" },
         { "ZEC", "Zcash (ZEC)" }, { "DOGE", "Dogecoin (DOGE)" }, { "XMR", "Monero (XMR)" },
-        { "LINK", "Chainlink (LINK)" }, { "LEO", "LEO Token (LEO)" }, { "ADA", "Cardano (ADA)" },
+        { "LINK", "Chainlink (LINK)" }, { "ADA", "Cardano (ADA)" },
         { "XLM", "Stellar (XLM)" }, { "BCH", "Bitcoin Cash (BCH)" }, { "NEAR", "NEAR Protocol (NEAR)" },
         { "DAI", "DAI (DAI)" }, { "UNI", "Uniswap (UNI)" }
     };
