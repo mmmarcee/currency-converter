@@ -31,6 +31,10 @@ padding: 23px;
   top: -120px;
   z-index: 101;
 }
+.Chart-title-div{
+  display: flex;
+  flex-direction: column;
+}
 
 .Chart-title{
     color: var(--fontColor);
@@ -175,6 +179,11 @@ padding: 23px;
   width: 100px;
   height: 100px;
   filter: var(--svgFilter4);
+}
+
+
+.recharts-surface{
+  margin-top: 30px;
 }
 
 @media (max-width: 1300px){

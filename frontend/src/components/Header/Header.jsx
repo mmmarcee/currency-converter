@@ -6,6 +6,7 @@ import HeaderIndex from "./HeaderIndex.jsx"
 import HeaderRoad from './HeaderRoad.jsx'
 import Notifications from './Notifications.jsx'
 import Profile from './Profile.jsx'
+import MainCurrience from "./MainCurrience.jsx"
 import HeaderSmallScreen from "./HeaderSmallScreen.jsx"
 import SmallHeader from "./SmallHeader.jsx"
 import { useState, useEffect } from 'react';
@@ -38,6 +39,7 @@ const [now, setNow] = useState(new Date());
          </div>
             <div className="Header-right">
                 <span className="Time_now">{now.toLocaleTimeString()}</span>
+                <MainCurrience/>
             <Notifications/>
                 <Profile/>
             </div>

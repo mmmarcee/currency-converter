@@ -410,3 +410,18 @@ export const allData = {
     ],
   },
 };
+
+
+
+
+
+
+
+[{"date":"2026-11-07","base":"USD","quote":"RUB","rate":81.81},
+  {"date":"2026-11-08","base":"USD","quote":"RUB","rate":81.8},
+  {"date":"2026-11-09","base":"USD","quote":"RUB","rate":82.01},
+  {"date":"2026-11-10","base":"USD","quote":"RUB","rate":82.54},
+  {"date":"2026-11-11","base":"USD","quote":"RUB","rate":82.84},
+  {"date":"2026-11-12","base":"USD","quote":"RUB","rate":82.8},
+  {"date":"2026-11-13","base":"USD","quote":"RUB","rate":82.76},
+  {"date":"2026-11-14","base":"USD","quote":"RUB","rate":82.68}]

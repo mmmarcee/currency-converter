@@ -6,11 +6,11 @@ import google from "../../assets/Register&Login/google.png";
 import { login } from '../../api/auth';
 
 const Login = () => {
-  // Состояние формы
+
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
-  // Состояние запроса
+
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -23,10 +23,10 @@ const Login = () => {
 
     try {
       await login(username, password);
-      navigate('/');   // успех → на главную
+      navigate('/');  
     } catch (err) {
       if (err.status === 403) {
-        setError('Аккаунт не подтверждён. Проверьте Telegram.');
+        setError('Аккаунт не подтверждён.');
       } else if (err.status === 401) {
         setError('Неверный логин или пароль.');
       } else {
@@ -72,7 +72,7 @@ const Login = () => {
       {error && <p className="error">{error}</p>}
 
       <button className='LogIn' type="submit" disabled={loading}>
-        {loading ? 'Вход...' : 'Log in'}
+        {loading ? 'Log in...' : 'Log in'}
       </button>
 
       <div className="divider">Or</div>

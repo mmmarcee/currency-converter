@@ -21,33 +21,32 @@ const Chart = ({ defaultCurrency = 'RUB'}) => {
     const placeholder = !isVisible && !loaded;
 
    
+const saved = localStorage.getItem("mainCurrency")
 
     useEffect(() => {
     if (!isVisible) return;
 
     const loadHistory = async () => {
       setLoading(true);
-      setError(null); // если у тебя есть error
+      setError(null); 
 
       try {
-        // Стучимся на эндпоинт истории
+  
 
         const res = await fetch(
-          `http://localhost:5139/api/currency/history?from=${currency}&to=USD&period=${period.toLowerCase()}`
+          `http://localhost:5139/api/currency/history?from=${currency}&to=${saved}&period=${period.toLowerCase()}`
         );
         if (!res.ok) throw new Error('Ошибка загрузки');
 
         const data = await res.json();
 
-        // ⚠️ ВАЖНО: Проверь названия полей в JSON!
-        // Скорее всего, бэк отдает "date" и "rate". 
-        // Если у тебя ошибка, поменяй item.rate на item.value
+        
         const formatted = data.map(item => ({
           date: item.date, 
           value: item.rate 
         }));
 
-        setChartData(formatted); // Теперь это сработает!
+        setChartData(formatted); 
       } catch (err) {
         console.error(err);
       } finally {
@@ -58,7 +57,7 @@ const Chart = ({ defaultCurrency = 'RUB'}) => {
     loadHistory();
   }, [isVisible, currency, period]);
 
-  // 3. В JSX передаем chartData в график
+
 
 
     useEffect(() => {
@@ -91,8 +90,10 @@ const Chart = ({ defaultCurrency = 'RUB'}) => {
 
         <div className="Chart-container" ref={containerRef}>
             <div className="Chart-toolbar">
-                <h2 className="Chart-title"><img src={currencies.find((c) => c.code === currency)?.img} alt={currency}></img>{currency} / USD</h2>
-            
+                <div className='Chart-title-div'>
+                <h2 className="Chart-title"><img src={currencies.find((c) => c.code === currency)?.img} alt={currency}></img>{currency} / {saved}</h2>
+            <h1>Null$</h1>
+            </div>
                 <div className="Chart-controls">
                     <div className="Chart-currencies">
                 <button
@@ -197,7 +198,7 @@ const Chart = ({ defaultCurrency = 'RUB'}) => {
 
     <Tooltip
       cursor={{ stroke: '#555', strokeDasharray: '3 5' }}
-      formatter={(value) => [value.toFixed(currency === 'JPY' ? 4 : 2) + ' $', 'Rate']}
+      formatter={(value) => [value.toFixed(currency === 'JPY' ? 4 : 5) + ' $', 'Rate']}
       labelFormatter={(label) => `Date: ${label}`}
       contentStyle={{
         background: 'var(--chartInfoBg)',

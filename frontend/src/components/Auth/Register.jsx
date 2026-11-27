@@ -1,49 +1,32 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';  
 import './Register.css';
 import logo from "../../assets/Register&Login/logo.svg";
 import google from "../../assets/Register&Login/google.png";
-import { register, getTelegramLink } from '../../api/auth';
+import { register } from '../../api/auth';     
 
 const Register = () => {
- 
-
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-
-
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
-
- 
+  const navigate = useNavigate(); 
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  setError(null);
-  setLoading(true);
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
 
-  try {
-    await register(username, password);
-    const url = await getTelegramLink(username);
-
-    if (!url) {
-      throw new Error('T.me url error');
+    try {
+      await register(username, password);
+      navigate('/');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
     }
-
-    window.location.href = url;
-  } catch (err) {
-    setError(err.message);
-
-     if(err.status === 400 && err.data?.error === 'Логин уже занят'){
-        setError("Логин уже существует")
-    }
-
-  } finally {
-    setLoading(false);
-  }
-    
-};
+  };
 
 
   return (

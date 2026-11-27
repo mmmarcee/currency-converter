@@ -42,8 +42,30 @@ export const login = async (username, password) => {
   return data;
 };
 
+export const logout = () => {
+  localStorage.removeItem('authToken');
+}
 
 export const getTelegramLink = async (username) => {
   const data = await post('/Auth/telegram-link', { username });
   return data?.url;
 };
+
+
+
+export function getUserFromToken() {
+  const token = localStorage.getItem('authToken');
+  if (!token) return null;
+  try {
+    const payload = token.split('.')[1];
+    const json = decodeURIComponent(
+      atob(payload.replace(/-/g, '+').replace(/_/g, '/'))
+        .split('')
+        .map(c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'))
+        .join('')
+    );
+    return JSON.parse(json);
+  } catch {
+    return null;
+  }
+}

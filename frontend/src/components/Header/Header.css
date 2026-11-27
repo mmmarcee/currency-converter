@@ -1234,6 +1234,131 @@ align-items: center;
   text-decoration: none;
 }
 
+
+
+
+.main-btn-div{
+  background-color: black;
+  width: 200px;
+}
+
+
+
+.main-currency-picker {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.main-currency-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 154px;
+  height: 48px;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--chartInfoBg);
+  color: var(--fontColor);
+  text-align: left;
+  cursor: pointer;
+}
+
+.main-currency-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  width: 220px;
+  max-height: min(360px, calc(100vh - 100px));
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+  color: var(--fontColor);
+  background: var(--notifiBody);
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.main-currency-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.main-currency-option img {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.main-currency-option-symbol {
+  margin-left: auto;
+  color: var(--fontColor2);
+}
+
+.main-currency-flag {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.main-currency-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.main-currency-label {
+  color: var(--fontColor1);
+  font-size: 10px;
+}
+
+.main-currency-code {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.main-currency-chevron {
+  color: var(--fontColor1);
+  font-size: 20px;
+  line-height: 1;
+}
+
+
+
+.main-currency-list::-webkit-scrollbar {
+  width: 6px;             
+}
+
+
+.main-currency-list::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+
+
+.main-currency-list::-webkit-scrollbar-thumb {
+  background: rgba(58, 58, 58, 0.4);
+  border-radius: 3px;
+}
+
+
+.main-currency-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(75, 75, 75, 0.7);
+}
+
 /*!!!!!!!!!!!!!!!!!!!!!!!!!!! */
 
 
@@ -1326,6 +1451,7 @@ header{
   display: flex !important;
 }
 }
+
 
 
 @media (min-width: 768px) {

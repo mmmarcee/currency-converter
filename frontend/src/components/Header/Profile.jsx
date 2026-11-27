@@ -1,12 +1,18 @@
 import down from "../../assets/Header/keyboard_arrow_down_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg"
 import { useState, useRef, useEffect} from "react"
 import {currentUser} from '../Arrays.jsx';
-
+import { logout } from '../../api/auth';
 
 
 const Profile = () => {
 
  const [open , setOpen] = useState(false)
+
+ const handleLogout =  () => {
+  logout();
+  window.location.href = '/login';
+}
+
 
 
  const rowRef = useRef(null);
@@ -22,7 +28,16 @@ const Profile = () => {
 
   return () => document.removeEventListener('mousedown', handler)
 }, []
-) 
+
+
+
+)
+ useEffect(() => {
+  const Login = async () => {
+    await currentUser();
+    return (currentUser.username)
+  }
+}, [])
     return (
         <div className="Profile_div" ref={rowRef}  >
         <button
@@ -51,7 +66,7 @@ const Profile = () => {
            </div>
            <div className="line"/>
            <a href="settings" className="account-btn"><span className="material-symbols-outlined">account_circle</span><span className="account-label">Account Info</span></a>
-            <a href="login" className="account-btn"><span className="material-symbols-outlined">logout</span><span className="account-label">Log out</span></a>
+            <a href="login" className="account-btn"><span className="material-symbols-outlined">logout</span><span className="account-label" onClick={handleLogout} >Log out</span></a>
         </div>
 
          </div>

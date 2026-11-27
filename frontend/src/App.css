@@ -36,6 +36,18 @@
   --svgFilter3: invert(1);
   --svgFilter4: invert(0.2); 
    --emailBg: rgb(66, 66, 66);
+
+
+
+     --sp-card: #272727;
+  --sp-border: #333333;
+  --sp-row-border: #2e2e2e;
+  --sp-text: #f0f0f0;
+  --sp-muted: #b0b0b0;
+  --sp-chip-active-bg: #9a9a9a;
+  --sp-chip-active-text: #151515;
+  --sp-up: #4fd37a;
+  --sp-down: #ff7a7a;
 }
 
 /* linear-gradient(
