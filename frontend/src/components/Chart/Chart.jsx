@@ -127,6 +127,7 @@ const saved = localStorage.getItem("mainCurrency") || 'USD';
                         
                 {currencies.map((c) => (
                     <button
+                    key={c.code}
                     className={`Chart-currency-btn ${currency === c.code ? 'active' : ''}`}
                     onClick={() => setCurrency(c.code)}>
                     {c.code}
