@@ -10,6 +10,7 @@ const Chart = ({ defaultCurrency = 'RUB'}) => {
     const [period, setPeriod] = useState('1W');
 
   const [chartData, setChartData] = useState([]);
+  const [currentRate, setCurrentRate] = useState(null);
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -21,7 +22,29 @@ const Chart = ({ defaultCurrency = 'RUB'}) => {
     const placeholder = !isVisible && !loaded;
 
    
-const saved = localStorage.getItem("mainCurrency")
+const saved = localStorage.getItem("mainCurrency") || 'USD';
+
+    useEffect(() => {
+      const controller = new AbortController();
+
+      const loadCurrentRate = async () => {
+        try {
+          const response = await fetch(
+            `http://localhost:5139/api/currency/convert?from=${currency}&to=${saved}&amount=1`,
+            { signal: controller.signal }
+          );
+          if (!response.ok) throw new Error('Failed to load current rate');
+
+          const data = await response.json();
+          setCurrentRate(data.result);
+        } catch {
+          if (!controller.signal.aborted) setCurrentRate(null);
+        }
+      };
+
+      loadCurrentRate();
+      return () => controller.abort();
+    }, [currency, saved]);
 
     useEffect(() => {
     if (!isVisible) return;
@@ -92,60 +115,24 @@ const saved = localStorage.getItem("mainCurrency")
             <div className="Chart-toolbar">
                 <div className='Chart-title-div'>
                 <h2 className="Chart-title"><img src={currencies.find((c) => c.code === currency)?.img} alt={currency}></img>{currency} / {saved}</h2>
-            <h1>Null$</h1>
+            <p className="Chart-rate">
+              1 {currency} = {currentRate == null
+                ? '—'
+                : Number(currentRate).toLocaleString('ru-RU', { maximumFractionDigits: 6 })} {saved}
+            </p>
             </div>
                 <div className="Chart-controls">
                     <div className="Chart-currencies">
-                <button
-                    className={`Chart-currency-btn ${currency === 'RUB' ? 'active' : ''}`}
-                    onClick={() => setCurrency('RUB')}>
-                    RUB
-                </button>
-                <button
-                    className={`Chart-currency-btn ${currency === 'EUR' ? 'active' : ''}`}
-                    onClick={() => setCurrency('EUR')}>
-                    EUR
-                </button>
-                <button
-                    className={`Chart-currency-btn ${currency === 'GBP' ? 'active' : ''}`}
-                    onClick={() => setCurrency('GBP')}>
-                    GBP
-                </button>
-                 <button
-                    className={`Chart-currency-btn ${currency === 'CNY' ? 'active' : ''}`}
-                    onClick={() => setCurrency('CNY')}>
-                    CNY
-                </button>
-                <button
-                    className={`Chart-currency-btn ${currency === 'NZD' ? 'active' : ''}`}
-                    onClick={() => setCurrency('NZD')}>
-                    NZD
-                </button>
-                <button
-                    className={`Chart-currency-btn ${currency === 'JPY' ? 'active' : ''}`}
-                    onClick={() => setCurrency('JPY')}>
-                    JPY
-                </button>
-                 <button
-                    className={`Chart-currency-btn ${currency === 'CHF' ? 'active' : ''}`}
-                    onClick={() => setCurrency('CHF')}>
-                    CHF
-                </button>
-                <button
-                    className={`Chart-currency-btn ${currency === 'AUD' ? 'active' : ''}`}
-                    onClick={() => setCurrency('AUD')}>
-                    AUD
-                </button>
-                <button
-                    className={`Chart-currency-btn ${currency === 'CAD' ? 'active' : ''}`}
-                    onClick={() => setCurrency('CAD')}>
-                    CAD
-                </button>
-                <button
-                    className={`Chart-currency-btn ${currency === 'KZT' ? 'active' : ''}`}
-                    onClick={() => setCurrency('KZT')}>
-                    KZT
-                </button>
+
+                        
+                {currencies.map((c) => (
+                    <button
+                    className={`Chart-currency-btn ${currency === c.code ? 'active' : ''}`}
+                    onClick={() => setCurrency(c.code)}>
+                    {c.code}
+                </button>))}
+
+
                     </div>
                     <div className="Chart-periods">
                 {['1W', '1M', '1Y', '10Y'].map((p) => (

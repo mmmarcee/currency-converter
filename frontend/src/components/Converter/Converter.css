@@ -23,13 +23,48 @@ border-radius: 15px;
   border: 1px solid rgba(253, 253, 253, 0.11);
 }
 
-.ConverterTitle {
+.ConverterHeader {
   position: absolute;
-  top: 26px;
+  top: 18px;
   left: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ConverterTitle {
   color: var(--fontColor);
   font-size: 30px;
   line-height: 1.2;
+}
+
+.converter-filter {
+  display: flex;
+  height: 36px;
+  padding: 3px;
+  gap: 2px;
+  background: var(--input-color);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+
+.converter-filter-button {
+  min-width: 52px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--inputFontColor);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.converter-filter-button.active {
+  background: var(--setBtn);
+  color: var(--fontColor);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
 }
 
 .main-scroll-anchor{

@@ -45,6 +45,14 @@ padding: 23px;
     font-weight: 200;
 }
 
+.Chart-rate {
+  margin-top: 6px;
+  color: var(--fontColor);
+  font-size: 25px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
 .Chart-toolbar {
   display: flex;
   justify-content: space-between;

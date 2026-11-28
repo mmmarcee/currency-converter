@@ -75,8 +75,26 @@ const [to, setTo] = useState(() => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [rate , setRate] = useState(null);
+  const [filter, setFilter] = useState('All');
   const [sparklineData, setSparklineData] = useState([]);
   const sparklineUp = sparklineData.length > 1 && sparklineData[sparklineData.length - 1] >= sparklineData[0];
+  const visibleCurrencies = filter === 'Fiat'
+    ? currencies
+    : filter === 'Crypto'
+      ? cryptoCurrencies
+      : allCurrencies;
+
+  const changeFilter = (nextFilter) => {
+    const nextCurrencies = nextFilter === 'Fiat'
+      ? currencies
+      : nextFilter === 'Crypto'
+        ? cryptoCurrencies
+        : allCurrencies;
+
+    setFilter(nextFilter);
+    setFrom((current) => nextCurrencies.find((item) => item.code === current.code) ?? nextCurrencies[0]);
+    setTo((current) => nextCurrencies.find((item) => item.code === current.code) ?? nextCurrencies[1] ?? nextCurrencies[0]);
+  };
 
 
   useEffect(() => {
@@ -217,13 +235,28 @@ const convert = async () => {
  
     return(
         <div className="ConverterBody">
-          <span className='ConverterTitle'>Converter</span>
+          <div className="ConverterHeader">
+            <span className='ConverterTitle'>Converter</span>
+            <div className="converter-filter" aria-label="Currency type filter">
+              {['Fiat', 'Crypto', 'All'].map((option) => (
+                <button
+                  type="button"
+                  key={option}
+                  className={`converter-filter-button ${filter === option ? 'active' : ''}`}
+                  aria-pressed={filter === option}
+                  onClick={() => changeFilter(option)}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+          </div>
             <div className='Converter'>
             <div className='input'>
                 <h1 className='Inputs_h1'>QUANTITY</h1>
                
               <CurrencySelect
-                currencies={allCurrencies}
+                currencies={visibleCurrencies}
                 value={from}
                 onChange={setFrom}
                 amount={amount}
@@ -241,7 +274,7 @@ const convert = async () => {
                 <h1 className='Inputs_h1' >RESULT</h1>
                 <span></span>
                 <CurrencySelect
-                currencies={allCurrencies}
+                currencies={visibleCurrencies}
                 value={to}
                 onChange={setTo}
                 amount={result != null ? Number(result).toLocaleString('ru-RU') : ''}

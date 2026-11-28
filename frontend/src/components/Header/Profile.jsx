@@ -28,10 +28,10 @@ const Profile = () => {
 
   return () => document.removeEventListener('mousedown', handler)
 }, []
-
-
-
 )
+
+
+
  useEffect(() => {
   const Login = async () => {
     await currentUser();
