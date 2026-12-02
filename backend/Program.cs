@@ -59,6 +59,7 @@ builder.Services.AddControllers();
 builder.Services.AddHttpClient<FrankfurterService>(); 
 builder.Services.AddHttpClient<CryptoService>();      
 builder.Services.AddScoped<TokenService>();
+builder.Services.AddHttpClient<FinnhubService>();
 
 builder.Services.AddOpenApi();
 
