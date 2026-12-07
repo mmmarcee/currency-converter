@@ -1,4 +1,5 @@
-﻿using CurrencyConverter.Services;
+﻿using CurrencyConverter.Models;
+using CurrencyConverter.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CurrencyConverter.Controllers;
@@ -14,14 +15,26 @@ public class StocksController : ControllerBase
         _finnhubService = finnhubService;
     }
 
-  
-    [HttpGet("quote")]
-    public async Task<IActionResult> GetQuote([FromQuery] string symbol)
+
+ 
+    [HttpGet("info")]
+    public async Task<IActionResult> GetStockInfo([FromQuery] string symbol)
     {
         try
         {
-            var quote = await _finnhubService.GetQuoteAsync(symbol);
-            return Ok(quote);
+          
+            var quoteTask = _finnhubService.GetQuoteAsync(symbol);
+            var profileTask = _finnhubService.GetCompanyProfileAsync(symbol);
+
+            await Task.WhenAll(quoteTask, profileTask);
+
+            var result = new StockInfo
+            {
+                Quote = quoteTask.Result,
+                Profile = profileTask.Result
+            };
+
+            return Ok(result);
         }
         catch (ArgumentException ex)
         {
@@ -30,19 +43,6 @@ public class StocksController : ControllerBase
         catch (Exception ex)
         {
             return StatusCode(500, new { error = "Ошибка сервера: " + ex.Message });
-        }
-    }
-    [HttpGet("profile")]
-    public async Task<IActionResult> GetProfile([FromQuery] string symbol)
-    {
-        try
-        {
-            var profile = await _finnhubService.GetCompanyProfileAsync(symbol);
-            return Ok(profile);
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { error = ex.Message });
         }
     }
 }

@@ -30,6 +30,6 @@ Content-Type: application/json
 GET http://localhost:5139/api/crypto/convert?from=bitcoin&to=kzt&amount=1
 ## 1 Биткоин в Доллары
 ### История Биткоина за 10 лет (в долларах)
-GET http://localhost:5139/api/stocks/profile?symbol=AAPL
+GET http://localhost:5139/api/stocks/info?symbol=AAPL
 
 
