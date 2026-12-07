@@ -40,4 +40,23 @@ public class FinnhubService
             PreviousClose = doc.RootElement.GetProperty("pc").GetDecimal()
         };
     }
+    public async Task<CompanyProfile> GetCompanyProfileAsync(string symbol)
+    {
+        string url = $"https://finnhub.io/api/v1/stock/profile2?symbol={symbol.ToUpper()}&token={_apiKey}";
+        string json = await _httpClient.GetStringAsync(url);
+
+        using var doc = JsonDocument.Parse(json);
+
+        if (!doc.RootElement.TryGetProperty("marketCapitalization", out var marketCapElement))
+        {
+            throw new ArgumentException($"Не удалось получить данные о капитализации для {symbol}");
+        }
+
+        return new CompanyProfile
+        {
+            Name = doc.RootElement.GetProperty("name").GetString() ?? symbol,
+            MarketCapitalization = (long)Math.Round(marketCapElement.GetDecimal(), 0),
+            Industry = doc.RootElement.TryGetProperty("finnhubIndustry", out var industry) ? industry.GetString() ?? "" : ""
+        };
+    }
 }

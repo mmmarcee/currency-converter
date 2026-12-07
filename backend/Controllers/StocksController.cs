@@ -32,4 +32,17 @@ public class StocksController : ControllerBase
             return StatusCode(500, new { error = "Ошибка сервера: " + ex.Message });
         }
     }
+    [HttpGet("profile")]
+    public async Task<IActionResult> GetProfile([FromQuery] string symbol)
+    {
+        try
+        {
+            var profile = await _finnhubService.GetCompanyProfileAsync(symbol);
+            return Ok(profile);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
+    }
 }
