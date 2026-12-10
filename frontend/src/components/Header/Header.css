@@ -280,6 +280,23 @@ font-size: 14px;
   font-weight: 800;
 }
 
+.stockPercent.is-down{
+  color: #f44336;            
+}
+.stockPercent.is-up{
+  color: #4caf50;            
+}
+
+.stockItem{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-right: 1px solid rgb(66, 66, 66);
+}
+
+
 .Divider2{
   width: 2px;
   height: 100%;
@@ -1459,7 +1476,6 @@ header{
   display: none;
 }
 }
-
 
 
 

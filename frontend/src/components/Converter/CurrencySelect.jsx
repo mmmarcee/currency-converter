@@ -32,8 +32,8 @@ const [favorites, setFavorites] = useState(() => {
 const sortedCurrencies = [...currencies].sort((a, b) => {
   const aFav = favorites.has(a.code);
   const bFav = favorites.has(b.code);
-  if (aFav === bFav) return 0;   // оба в одной группе — порядок не меняем
-  return aFav ? -1 : 1;          // избранные — вперёд
+  if (aFav === bFav) return 0;  
+  return aFav ? -1 : 1;         
 });
 
 
